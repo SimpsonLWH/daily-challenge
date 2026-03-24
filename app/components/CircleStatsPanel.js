@@ -9,6 +9,14 @@ function formatDuration(hoursTotal) {
   return `${days}d ${hours}h`;
 }
 
+function formatHoursOnly(hoursTotal) {
+  const safeHours = Math.max(0, Number(hoursTotal || 0));
+  if (safeHours <= 0) {
+    return "0h";
+  }
+  return `${Math.ceil(safeHours)}h`;
+}
+
 export function CircleStatsPanel({
   periodLabel,
   timeLeftHours,
@@ -18,6 +26,7 @@ export function CircleStatsPanel({
   currencyCode,
   todayOwed,
 }) {
+  const isDaily = periodLabel === "daily";
   return (
     <section className="rounded-2xl border border-black/10 bg-white p-5">
       <h2 className="mb-4 text-xl font-bold">Challenge stats</h2>
@@ -27,7 +36,9 @@ export function CircleStatsPanel({
             Time left in {periodLabel}
           </p>
           <p className="mt-2 text-2xl font-black">
-            {formatDuration(timeLeftHours)}
+            {isDaily
+              ? formatHoursOnly(timeLeftHours)
+              : formatDuration(timeLeftHours)}
           </p>
         </div>
 

@@ -49,11 +49,7 @@ export default async function CirclePage({ params }) {
   );
   const daysLeft = Math.max(0, circle.durationDays - day);
   const periodLabel = circle.goalPeriod || "daily";
-  const periodDaysLeft = Math.max(
-    0,
-    stats.periodLengthDays - stats.periodDayIndex,
-  );
-  const timeLeftHours = periodDaysLeft * 24;
+  const timeLeftHours = stats.periodHoursLeft || 0;
   const inviteUrl = `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/c/${circle.slug}?t=${circle.joinToken}`;
   const circleCode = circle.circleCode || "GENERATING...";
   const liveMissUpdates = stats.today.tallies.filter((item) => item.owed > 0);
@@ -149,12 +145,12 @@ export default async function CirclePage({ params }) {
             </ul>
           </div>
 
-          <Link
+          {/* <Link
             href={`/circles/${slug}/evidence`}
             className="mt-4 inline-block rounded-lg border border-black/20 px-3 py-1.5 text-sm"
           >
             Add more evidence
-          </Link>
+          </Link> */}
         </div>
       </section>
 
