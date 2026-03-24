@@ -55,6 +55,7 @@ export default async function CirclePage({ params }) {
   );
   const timeLeftHours = periodDaysLeft * 24;
   const inviteUrl = `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/c/${circle.slug}?t=${circle.joinToken}`;
+  const circleCode = circle.circleCode || "GENERATING...";
   const liveMissUpdates = stats.today.tallies.filter((item) => item.owed > 0);
 
   return (
@@ -62,7 +63,7 @@ export default async function CirclePage({ params }) {
       <header className="mb-8">
         <h1 className="text-4xl font-black">{circle.name}</h1>
         <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-black/55">
-          Circle code: {circle.circleCode}
+          Circle code: {circleCode}
         </p>
         <p className="mt-2 text-black/70">
           Day {day} / {circle.durationDays}
@@ -83,7 +84,7 @@ export default async function CirclePage({ params }) {
         <div className="mt-4 flex flex-wrap gap-2">
           <InvitePopover
             circleName={circle.name}
-            circleCode={circle.circleCode}
+            circleCode={circleCode}
             inviteUrl={inviteUrl}
           />
           <Link

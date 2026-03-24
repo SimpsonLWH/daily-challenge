@@ -38,7 +38,7 @@ export default async function DashboardPage({ searchParams }) {
 
       return {
         slug: circle.slug,
-        circleCode: circle.circleCode,
+        circleCode: circle.circleCode || "GENERATING...",
         name: circle.name,
         day: Math.min(
           circle.durationDays,
